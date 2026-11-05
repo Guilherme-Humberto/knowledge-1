@@ -6,8 +6,8 @@
     "iconKey": "layers",
     "productDecisionsUri": "local://knowledge/rules.md",
     "status": "active",
-    "totalChunks": 120,
-    "lastDeltaSyncLabel": "agora",
+    "totalChunks": 122,
+    "lastDeltaSyncLabel": "agora mesmo",
     "indexingStrategy": "uncommitted_delta",
     "repositories": [
       {
@@ -19,8 +19,8 @@
         "type": "local_folder",
         "uri": "local://welcome",
         "branch": "main",
-        "chunksCount": 120,
-        "lastDeltaSyncLabel": "agora",
+        "chunksCount": 122,
+        "lastDeltaSyncLabel": "Just now",
         "status": "active",
         "indexingStrategy": "uncommitted_delta",
         "lastIndexedCommit": "init (welcome)",
@@ -41,6 +41,36 @@
           }
         ],
         "files": [
+          {
+            "id": "file-upload-1793896977307-0",
+            "name": "email.csv",
+            "folderId": "",
+            "folderName": "",
+            "relativePath": "uploads/email.csv",
+            "uploadedBy": "Upload Local",
+            "avatarInitials": "UP",
+            "updatedAtLabel": "Agora mesmo",
+            "sizeLabel": "0.1 MB",
+            "chunksCount": 1,
+            "category": "rule",
+            "content": "Login email;Identifier;First name;Last name\nlaura@example.com;2070;Laura;Grey\ncraig@example.com;4081;Craig;Johnson\nmary@example.com;9346;Mary;Jenkins\njamie@example.com;5079;Jamie;Smith",
+            "mimeType": "text/csv",
+            "sizeBytes": 184
+          },
+          {
+            "id": "file-1793895984617-adqw",
+            "name": "teste.md",
+            "folderId": "",
+            "folderName": "",
+            "relativePath": "knowledge/teste.md",
+            "uploadedBy": "Guilherme Silva",
+            "avatarInitials": "GS",
+            "updatedAtLabel": "Agora mesmo",
+            "sizeLabel": "1.1 MB",
+            "chunksCount": 1,
+            "category": "rule",
+            "content": "# teste\n\n1"
+          },
           {
             "id": "welcome-file-1",
             "name": "Regras de Produto & Introdução.md",
@@ -71,6 +101,24 @@
           }
         ],
         "documents": [
+          {
+            "id": "doc-file-upload-1793896977307-0",
+            "title": "email.csv",
+            "relativePath": "uploads/email.csv",
+            "repositoryId": "repo-welcome",
+            "decisionsCount": 1,
+            "lastUpdatedAt": "agora mesmo",
+            "content": "Login email;Identifier;First name;Last name\nlaura@example.com;2070;Laura;Grey\ncraig@example.com;4081;Craig;Johnson\nmary@example.com;9346;Mary;Jenkins\njamie@example.com;5079;Jamie;Smith"
+          },
+          {
+            "id": "doc-1793895984617",
+            "title": "teste.md",
+            "relativePath": "knowledge/teste.md",
+            "repositoryId": "repo-welcome",
+            "decisionsCount": 2,
+            "lastUpdatedAt": "agora mesmo",
+            "content": "# teste\n\n1"
+          },
           {
             "id": "doc-welcome-rules",
             "title": "Regras de Produto — Welcome",
