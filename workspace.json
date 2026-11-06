@@ -38,7 +38,10 @@
             "sizeLabel": "1.1 MB",
             "chunksCount": 1,
             "category": "rule",
-            "content": "# Falcão-peregrino é o animal mais rápido do mundo\n\nO falcão-peregrino (Falco peregrinus) é considerado o animal mais rápido do mundo, de acordo com o Guinness Book. Em voo de mergulho, ele pode alcançar impressionantes 320 km/h, com registros que indicam velocidades de até 385 km/h."
+            "content": "# Falcão-peregrino é o animal mais rápido do mundo\n\nO falcão-peregrino (Falco peregrinus) é considerado o animal mais rápido do mundo, de acordo com o Guinness Book. Em voo de mergulho, ele pode alcançar impressionantes 320 km/h, com registros que indicam velocidades de até 385 km/h.",
+            "indexes": [
+              "rato"
+            ]
           },
           {
             "id": "file-1793969715780-eejs",
