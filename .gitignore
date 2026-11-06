@@ -16,3 +16,28 @@ onnx-cache/
 # Ignorar arquivos temporários do SO
 .DS_Store
 Thumbs.db
+
+# Ignorar configurações locais com segredos e PATs
+settings.json
+settings.json.tmp*
+
+# Ignorar recursos estritamente locais do usuário (Feature 037)
+personal_dictionary.json
+personal_dictionary.json.tmp*
+personal_custom_tools.json
+personal_custom_tools.json.tmp*
+
+# Ignorar as bases de dados locais e caches vetorizadas (na raiz ou em .metis-arch)
+index.db
+index.db-shm
+index.db-wal
+*.db
+*.db-shm
+*.db-wal
+.metis-arch/
+onnx-cache/
+.metis-arch/onnx-cache/
+
+# Ignorar arquivos temporários do SO
+.DS_Store
+Thumbs.db
