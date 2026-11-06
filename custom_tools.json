@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "tool-1793971307604-w7ous",
+    "name": "mercado",
+    "displayName": "Mercadao",
+    "description": "Teste",
+    "parameters": [
+      {
+        "name": "termo",
+        "type": "string",
+        "description": "Termo ou instrução de consulta para esta ferramenta especializada.",
+        "required": true
+      }
+    ],
+    "filter": {
+      "category": "all"
+    },
+    "isEnabled": true,
+    "createdAt": "2026-11-06T13:21:47.604Z",
+    "updatedAt": "2026-11-06T13:21:47.604Z"
+  }
+]
