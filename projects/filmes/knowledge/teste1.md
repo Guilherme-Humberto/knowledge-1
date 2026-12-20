@@ -1,3 +1,0 @@
-# Justiça autoriza três bets a voltar a funcionar em SP, e desembargadora chama proibição do governo federal de 'verdadeiro confisco'
-
-O Tribunal Regional Federal da 3ª Região (TRF3), em São Paulo, autorizou três casas de apostas a voltar a funcionar no Brasil a partir desta quinta-feira (5). A decisão prevê multa de R$ 200 mil por dia ao governo federal caso a determinação não seja cumprida. Ainda cabe recurso.sdasdfsdfsdfdfdfdfd
