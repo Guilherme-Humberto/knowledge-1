@@ -6,7 +6,7 @@
     "iconKey": "layers",
     "productDecisionsUri": "local://knowledge/teste_rules.md",
     "status": "active",
-    "totalChunks": 43,
+    "totalChunks": 42,
     "lastDeltaSyncLabel": "agora mesmo",
     "indexingStrategy": "baseline",
     "repositories": [
@@ -20,8 +20,8 @@
         "type": "local_folder",
         "uri": "local://einstein",
         "branch": "main",
-        "chunksCount": 43,
-        "lastDeltaSyncLabel": "2026-12-20T14:17:47.197Z",
+        "chunksCount": 42,
+        "lastDeltaSyncLabel": "2026-12-21T03:54:47.953Z",
         "status": "active",
         "indexingStrategy": "baseline",
         "lastIndexedCommit": "baseline",
@@ -39,7 +39,7 @@
             "name": "arquitetura",
             "filesCount": 2,
             "sizeLabel": "0 KB",
-            "chunksCount": 10,
+            "chunksCount": 8,
             "path": "arquitetura"
           },
           {
@@ -109,11 +109,11 @@
             "avatarInitials": "UP",
             "createdAt": "2026-12-20T14:17:47.197Z",
             "updatedAtLabel": "Agora mesmo",
-            "updatedAt": "2026-12-20T14:17:47.197Z",
+            "updatedAt": "2026-12-21T03:54:47.953Z",
             "sizeLabel": "0.1 MB",
-            "chunksCount": 5,
+            "chunksCount": 4,
             "category": "rule",
-            "content": "# Arquitetura: WebRTC e Salas de Atendimento Efêmeras\n\nDiferente do AutoAgendamento que cria URLs persistentes, o PAV usa **Salas Efêmeras (Ephemeral Rooms)**. Elas nascem no momento do match médico-paciente e são destruídas minutos após o fim, impedindo invasões futuras.\n\n## 1. Topologia Just-In-Time (JIT)\n\nOs servidores de mídia (Twilio Video API ou LiveKit próprio) só são acionados no momento do \"Call\". Isso economiza dezenas de milhares de dólares em custos de infraestrutura ociosa.\n\n### 1.1. O Processo de Handshake (Match)\n1. O Médico clica em \"Atender Próximo Paciente\".\n2. O Motor de Fila retira o Paciente 1 do Redis (`ZPOPMIN`).\n3. O Gateway (NestJS) cria uma \"Room\" via API da Twilio:\n   ```json\n   { \"UniqueName\": \"pav-room-88a7b9-1234\", \"Type\": \"peer-to-peer\", \"EmptyRoomTimeout\": 5 }\n   ```\n4. O Backend emite o Token JWT (Access Token) com grant de `VideoGrant` associado ao `RoomName`.\n5. O Token é disparado via WebSocket simultaneamente para o Frontend do Médico e para o App do Paciente.\n6. Ambos os clientes abrem o SDK WebRTC e conectam-se à malha.\n\n## 2. Ciclo de Vida da Sala (Garbage Collection)\n\nPara evitar vazamento de memória e custos excessivos:\n- **EmptyRoomTimeout (5 min):** Se a sala for criada, mas nenhum dos participantes entrar em 5 minutos, a Twilio a destrói automaticamente.\n- **Desconexão Inesperada (Reconnection Logic):** \n  - Se a internet do paciente piscar e ele cair do vídeo, a sala permanece ativa por **3 minutos**.\n  - O médico vê uma tela de \"Aguardando retorno do paciente...\".\n  - Se passar de 3 minutos, a sala fecha, a consulta entra em status `TECH_FAILURE`, e o paciente recebe um SMS para retornar à fila prioritária (fura-fila).\n\n## 3. Conformidade e Gravação\n- **Gravação (Record):** Configuramos estritamente `RecordParticipantsOnConnect: false`. Telemedicina de urgência no Einstein **não possui gravação de vídeo/áudio** por regras rígidas de Compliance Médico.\n- **Log de Conexão:** Apenas a qualidade do feed de mídia (Bitrate, Jitter, Packet Loss) é monitorada no Datadog para defender o hospital contra chargebacks financeiros (ex: paciente dizendo \"Não fui atendido porque a tela travou\", e os logs provam que a conexão do paciente estava em 3G instável).\n",
+            "content": "# Arquitetura: WebRTC e Salas de Atendimento Efêmeras\n\nDiferente do AutoAgendamento que cria URLs persistentes, o PAV usa **Salas Efêmeras (Ephemeral Rooms)**. Elas nascem no momento do match médico-paciente e são destruídas minutos após o fim, impedindo invasões futuras.\n\nteste\n\n## 1. Topologia Just-In-Time (JIT)\n\nOs servidores de mídia (Twilio Video API ou LiveKit próprio) só são acionados no momento do \"Call\". Isso economiza dezenas de milhares de dólares em custos de infraestrutura ociosa.\n\n### 1.1. O Processo de Handshake (Match)\n\n1. O Médico clica em \"Atender Próximo Paciente\".\n2. O Motor de Fila retira o Paciente 1 do Redis (`ZPOPMIN`).\n3. O Gateway (NestJS) cria uma \"Room\" via API da Twilio:\n\n   ```json\n   { \"UniqueName\": \"pav-room-88a7b9-1234\", \"Type\": \"peer-to-peer\", \"EmptyRoomTimeout\": 5 }\n   ```\n4. O Backend emite o Token JWT (Access Token) com grant de `VideoGrant` associado ao `RoomName`.\n5. O Token é disparado via WebSocket simultaneamente para o Frontend do Médico e para o App do Paciente.\n6. Ambos os clientes abrem o SDK WebRTC e conectam-se à malha.\n\n## 2. Ciclo de Vida da Sala (Garbage Collection)\n\nPara evitar vazamento de memória e custos excessivos:\n\n- **EmptyRoomTimeout (5 min):** Se a sala for criada, mas nenhum dos participantes entrar em 5 minutos, a Twilio a destrói automaticamente.\n- Desconexão Inesperada (Reconnection Logic):**\n  - Se a internet do paciente piscar e ele cair do vídeo, a sala permanece ativa por **3 minutos**.\n  - O médico vê uma tela de \"Aguardando retorno do paciente...\".\n  - Se passar de 3 minutos, a sala fecha, a consulta entra em status `TECH_FAILURE`, e o paciente recebe um SMS para retornar à fila prioritária (fura-fila).\n\n## 3. Conformidade e Gravação\n- **Gravação (Record):** Configuramos estritamente `RecordParticipantsOnConnect: false`. Telemedicina de urgência no Einstein **não possui gravação de vídeo/áudio** por regras rígidas de Compliance Médico.\n- **Log de Conexão:** Apenas a qualidade do feed de mídia (Bitrate, Jitter, Packet Loss) é monitorada no Datadog para defender o hospital contra chargebacks financeiros (ex: paciente dizendo \"Não fui atendido porque a tela travou\", e os logs provam que a conexão do paciente estava em 3G instável).\n",
             "mimeType": "text/markdown; charset=utf-8",
             "sizeBytes": 2273
           },
@@ -190,25 +190,21 @@
             "sizeBytes": 2044
           },
           {
-            "id": "file-upload-1797776267197-7",
-            "name": "README.md",
+            "id": "file-sync-1797825272648-3dvv",
+            "name": "readme.md",
             "folderId": "",
             "folderName": "",
             "relativePath": "uploads/readme.md",
-            "uploadedBy": "Upload Local",
-            "avatarInitials": "UP",
-            "createdAt": "2026-12-20T14:17:47.197Z",
+            "uploadedBy": "Git Sync",
+            "avatarInitials": "GS",
             "updatedAtLabel": "Agora mesmo",
-            "updatedAt": "2026-12-20T14:17:47.197Z",
-            "sizeLabel": "0.1 MB",
+            "updatedAt": "2026-12-21T03:54:32.645Z",
+            "sizeLabel": "2.7 KB",
             "chunksCount": 6,
             "category": "rule",
             "content": "# Projeto Pronto Atendimento Virtual (PAV) 🚑💻\n\n**Workspace:** Einstein  \n**Projeto:** Pronto Atendimento Virtual (Squad Telemedicina On-Demand)  \n**Versão:** 2.0.0-Enterprise (Q3 - 2027)\n\n## 📖 1. Visão Executiva e Estratégica\nO **Pronto Atendimento Virtual (PAV)** é a porta de entrada digital para urgências de baixa complexidade do Hospital Israelita Albert Einstein. Diferente do AutoAgendamento (onde o tempo é determinístico e marcado), o PAV lida com **tempo real, imprevisibilidade de demanda e filas elásticas**. \n\nO PAV permite que o paciente entre em uma fila de atendimento instantâneo 24/7, passando por uma triagem clínica (enfermagem/IA) e sendo roteado para o primeiro médico plantonista disponível na especialidade adequada (Geral ou Pediatria).\n\n### 1.1. Contexto Clínico e de Produto\nDurante epidemias (como surtos de Dengue ou Influenza), o tráfego do PAV pode multiplicar por 10x em questão de minutos. O sistema precisa suportar essa carga sem derrubar a infraestrutura central de PEP (Prontuário Eletrônico), distribuindo a carga entre diferentes *pools* de médicos terceirizados e da casa.\n\n## 🎯 2. KPIs e OKRs Atrelados (Ano Fiscal 2027)\n- **OKR 1: Eficiência Operacional e Tempo de Espera (SLA)**\n  - KR 1.1: Garantir que 95% dos pacientes vejam um médico em até **15 minutos** após a triagem.\n  - KR 1.2: Reduzir a taxa de abandono na fila (Drop-off Rate) para < 8%.\n- **OKR 2: Escala e Resiliência**\n  - KR 2.1: Suportar até 5.000 pacientes simultâneos no Lobby sem degradação do WebSocket.\n  - KR 2.2: Tempo de geração de Token de Vídeo < 100ms.\n- **OKR 3: Segurança Clínica**\n  - KR 3.1: 100% de precisão no roteamento de classificação de risco (impedir que casos vermelhos fiquem no digital).\n\n## 🏗 3. Stack Tecnológica e Topologia\n- **Frontend Clínico (Médico):** React.js (Micro-frontend injetado no PEP).\n- **Frontend Paciente:** React Native (Módulo nativo Einstein App).\n- **Microserviços Core:** Go (Golang) para o Motor de Filas, Node.js para API Gateway e Triagem.\n- **Motor de Filas (State):** Redis Enterprise (Utilizando *Sorted Sets* - `ZADD` para priorização).\n- **Streaming WebRTC:** Twilio Programmable Video / LiveKit.\n- **Eventos:** Apache Kafka (Topologias de entrada, saída e abandono).\n- **Banco de Dados Relacional:** CockroachDB (NewSQL para transações distribuídas e logs de atendimento).\n\n## 🗂 4. Guia de Navegação do Repositório (Para MetisArch)\n- `/regras_negocio`: Protocolos de triagem, roteamento, precificação dinâmica e abandono.\n- `/arquitetura`: Motor de filas em memória (Go + Redis) e resiliência.\n- `/requisitos`: UX do lobby de espera e atualizações em tempo real.\n- `/api`: Contratos de WebSockets e REST.\n",
             "mimeType": "text/markdown; charset=utf-8",
-            "sizeBytes": 2748,
-            "indexes": [
-              "teste"
-            ]
+            "sizeBytes": 2748
           }
         ],
         "documents": [
@@ -235,9 +231,9 @@
             "title": "webrtc_e_salas_efemeras.md",
             "relativePath": "uploads/arquitetura/webrtc_e_salas_efemeras.md",
             "repositoryId": "repo-1797776240196-33cdf52c",
-            "decisionsCount": 1,
+            "decisionsCount": 3,
             "lastUpdatedAt": "agora mesmo",
-            "content": "# Arquitetura: WebRTC e Salas de Atendimento Efêmeras\n\nDiferente do AutoAgendamento que cria URLs persistentes, o PAV usa **Salas Efêmeras (Ephemeral Rooms)**. Elas nascem no momento do match médico-paciente e são destruídas minutos após o fim, impedindo invasões futuras.\n\n## 1. Topologia Just-In-Time (JIT)\n\nOs servidores de mídia (Twilio Video API ou LiveKit próprio) só são acionados no momento do \"Call\". Isso economiza dezenas de milhares de dólares em custos de infraestrutura ociosa.\n\n### 1.1. O Processo de Handshake (Match)\n1. O Médico clica em \"Atender Próximo Paciente\".\n2. O Motor de Fila retira o Paciente 1 do Redis (`ZPOPMIN`).\n3. O Gateway (NestJS) cria uma \"Room\" via API da Twilio:\n   ```json\n   { \"UniqueName\": \"pav-room-88a7b9-1234\", \"Type\": \"peer-to-peer\", \"EmptyRoomTimeout\": 5 }\n   ```\n4. O Backend emite o Token JWT (Access Token) com grant de `VideoGrant` associado ao `RoomName`.\n5. O Token é disparado via WebSocket simultaneamente para o Frontend do Médico e para o App do Paciente.\n6. Ambos os clientes abrem o SDK WebRTC e conectam-se à malha.\n\n## 2. Ciclo de Vida da Sala (Garbage Collection)\n\nPara evitar vazamento de memória e custos excessivos:\n- **EmptyRoomTimeout (5 min):** Se a sala for criada, mas nenhum dos participantes entrar em 5 minutos, a Twilio a destrói automaticamente.\n- **Desconexão Inesperada (Reconnection Logic):** \n  - Se a internet do paciente piscar e ele cair do vídeo, a sala permanece ativa por **3 minutos**.\n  - O médico vê uma tela de \"Aguardando retorno do paciente...\".\n  - Se passar de 3 minutos, a sala fecha, a consulta entra em status `TECH_FAILURE`, e o paciente recebe um SMS para retornar à fila prioritária (fura-fila).\n\n## 3. Conformidade e Gravação\n- **Gravação (Record):** Configuramos estritamente `RecordParticipantsOnConnect: false`. Telemedicina de urgência no Einstein **não possui gravação de vídeo/áudio** por regras rígidas de Compliance Médico.\n- **Log de Conexão:** Apenas a qualidade do feed de mídia (Bitrate, Jitter, Packet Loss) é monitorada no Datadog para defender o hospital contra chargebacks financeiros (ex: paciente dizendo \"Não fui atendido porque a tela travou\", e os logs provam que a conexão do paciente estava em 3G instável).\n"
+            "content": "# Arquitetura: WebRTC e Salas de Atendimento Efêmeras\n\nDiferente do AutoAgendamento que cria URLs persistentes, o PAV usa **Salas Efêmeras (Ephemeral Rooms)**. Elas nascem no momento do match médico-paciente e são destruídas minutos após o fim, impedindo invasões futuras.\n\nteste\n\n## 1. Topologia Just-In-Time (JIT)\n\nOs servidores de mídia (Twilio Video API ou LiveKit próprio) só são acionados no momento do \"Call\". Isso economiza dezenas de milhares de dólares em custos de infraestrutura ociosa.\n\n### 1.1. O Processo de Handshake (Match)\n\n1. O Médico clica em \"Atender Próximo Paciente\".\n2. O Motor de Fila retira o Paciente 1 do Redis (`ZPOPMIN`).\n3. O Gateway (NestJS) cria uma \"Room\" via API da Twilio:\n\n   ```json\n   { \"UniqueName\": \"pav-room-88a7b9-1234\", \"Type\": \"peer-to-peer\", \"EmptyRoomTimeout\": 5 }\n   ```\n4. O Backend emite o Token JWT (Access Token) com grant de `VideoGrant` associado ao `RoomName`.\n5. O Token é disparado via WebSocket simultaneamente para o Frontend do Médico e para o App do Paciente.\n6. Ambos os clientes abrem o SDK WebRTC e conectam-se à malha.\n\n## 2. Ciclo de Vida da Sala (Garbage Collection)\n\nPara evitar vazamento de memória e custos excessivos:\n\n- **EmptyRoomTimeout (5 min):** Se a sala for criada, mas nenhum dos participantes entrar em 5 minutos, a Twilio a destrói automaticamente.\n- Desconexão Inesperada (Reconnection Logic):**\n  - Se a internet do paciente piscar e ele cair do vídeo, a sala permanece ativa por **3 minutos**.\n  - O médico vê uma tela de \"Aguardando retorno do paciente...\".\n  - Se passar de 3 minutos, a sala fecha, a consulta entra em status `TECH_FAILURE`, e o paciente recebe um SMS para retornar à fila prioritária (fura-fila).\n\n## 3. Conformidade e Gravação\n- **Gravação (Record):** Configuramos estritamente `RecordParticipantsOnConnect: false`. Telemedicina de urgência no Einstein **não possui gravação de vídeo/áudio** por regras rígidas de Compliance Médico.\n- **Log de Conexão:** Apenas a qualidade do feed de mídia (Bitrate, Jitter, Packet Loss) é monitorada no Datadog para defender o hospital contra chargebacks financeiros (ex: paciente dizendo \"Não fui atendido porque a tela travou\", e os logs provam que a conexão do paciente estava em 3G instável).\n"
           },
           {
             "id": "doc-file-upload-1797776267197-3",
@@ -276,8 +272,8 @@
             "content": "# Requisitos: A UX Sensorial da Fila de Espera\n\nFicar olhando para uma tela de celular em branco por 40 minutos com febre é uma experiência terrível. O projeto do PAV transforma a Sala de Espera (Lobby) em um ambiente interativo, informativo e calmante.\n\n## 1. Transparência da Posição (ETV - Estimated Time of Video)\nNenhum sistema prevê exatamente quando o médico vai acabar a consulta atual, mas devemos estimar.\n\n- **A Interface Exibe:** \"Você é o **14º** na fila de Clínica Médica.\"\n- **Tempo Estimado:** \"Tempo aproximado: 25 a 35 minutos.\"\n- **Comportamento em Tempo Real:** Via WebSocket, a cada vez que o médico atende alguém, o número desce dinamicamente (13º, 12º...) acompanhado de uma animação suave. Isso gera confiança de que o sistema não travou.\n\n*Nota de Engenharia:* Se houver pacientes prioritários (Amarelos) passando na frente (fura-fila invisível), o número do paciente atual **nunca** deve subir na interface (ex: de 14º voltar para 16º gera fúria). Se isso ocorrer, congelamos o número na tela do usuário até que a fila o alcance novamente.\n\n## 2. Coleta de Pré-Consulta (Anamnese Passiva)\nPara agilizar o tempo da vídeo-chamada:\n- Enquanto aguarda, o App libera formulários extras não obrigatórios:\n  - \"Está tomando algum remédio no momento?\" (Busca na base ANVISA integrada).\n  - \"Possui alergias?\"\n  - Upload de fotos (ex: garganta inchada, machucado).\n- Tudo preenchido aqui é injetado diretamente no Prontuário do médico via API HL7 FHIR (`Encounter` bundle). Assim, o médico começa a chamada já sabendo todo o contexto.\n\n## 3. Alertas PUSH e Modo Picture-in-Picture\nO paciente não precisa ficar com a tela ligada o tempo todo.\n- Se o celular for bloqueado, o aplicativo subscreve eventos críticos no FCM/APNs.\n- Faltando 3 posições (aprox. 5 minutos), envia: *\"Prepare-se: O médico chamará você em breve. Vá para um ambiente iluminado e silencioso.\"*\n- Quando é a vez dele, toca como um telefone (VoIP Callkit no iOS/Android), exigindo que o usuário atenda.\n"
           },
           {
-            "id": "doc-file-upload-1797776267197-7",
-            "title": "README.md",
+            "id": "doc-file-sync-1797825272648-3dvv",
+            "title": "readme.md",
             "relativePath": "uploads/readme.md",
             "repositoryId": "repo-1797776240196-33cdf52c",
             "decisionsCount": 1,
