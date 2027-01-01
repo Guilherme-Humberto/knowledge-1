@@ -1,0 +1,44 @@
+# Ignorar configurações locais com segredos e PATs
+settings.json
+settings.json.tmp*
+security/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+
+# Ignorar recursos estritamente locais do usuário (Feature 035)
+personal_dictionary.json
+personal_dictionary.json.tmp*
+personal_custom_tools.json
+personal_custom_tools.json.tmp*
+
+# Ignorar arquivos internos e caches efêmeros do daemon/auditoria
+agent_decisions.json
+librarian-memory.json
+
+# Ignorar arquivos temporários de escrita atômica
+*.tmp*
+
+# Ignorar as bases de dados locais e caches vetorizadas (na raiz ou em .metis-arch)
+index.db
+index.db-shm
+index.db-wal
+*.db
+*.db-shm
+*.db-wal
+.metis-arch/
+onnx-cache/
+.metis-arch/onnx-cache/
+
+# Ignorar arquivos temporários do SO
+.DS_Store
+Thumbs.db
+
+# qa-pull-marker (commit temporario de teste)
